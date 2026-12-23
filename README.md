@@ -1,5 +1,7 @@
 # Market Data Integrity Lab
 
+Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 Current CLI preview: **[0.6.2-preview.1](https://github.com/pouriajamali/market-data-integrity-lab/releases/tag/cli-v0.6.2-preview.1)**, built
 with SDK **11.0.100**, **net11.0**, stable **C#15** and bundled runtime **11.0.0**.
 [Exact runtime source](https://github.com/pouriajamali/market-data-integrity-lab/tree/cli-v0.6.2-preview.1) |
@@ -18,9 +20,16 @@ study separate synthetic validation/process-crash recovery examples. This offlin
 C#/.NET lab uses an explicit CSV profile; it does not connect to a market or
 account and does not trade. User-file provenance is UNVERIFIED.
 
-[Windows/Linux CI](https://github.com/pouriajamali/market-data-integrity-lab/actions/workflows/verify.yml) |
+[Windows/Linux workflow history](https://github.com/pouriajamali/market-data-integrity-lab/actions/workflows/verify.yml) |
 [Download 0.6.2-preview.1](https://github.com/pouriajamali/market-data-integrity-lab/releases/tag/cli-v0.6.2-preview.1) |
 [Source and developer commands](docs/DEVELOPMENT.md)
+
+**One stream with a sequence gap**
+
+```mermaid
+flowchart LR
+    A["Sequence baseline"] --> B["Gap detected"] --> C["Block affected stream"] --> D["Quarantine later rows"]
+```
 
 ## Try the CSV preview
 
@@ -219,7 +228,7 @@ assessed individual code share. [MIT license](LICENSE) covers original sample
 material; bundled .NET runtime and third-party notices retain their own terms.
 See [NOTICE](NOTICE.md). CV/profile/shared projects are outside this repository.
 
-[CI resource policy](docs/CI-POLICY.md): documentation-only changes get real lightweight document/pipeline checks; source, tag and manual runs retain native validation. Previously published tags and assets remain immutable; the new preview is delivered directly without Actions.
+[CI resource policy](docs/CI-POLICY.md): the workflow definition separates documentation checks from native validation. GitHub Actions is disabled. Previously published tags and assets remain immutable; the new preview is delivered directly without Actions.
 
 
 ## SDK11 shared inputs and direct delivery
