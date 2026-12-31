@@ -2,6 +2,17 @@ using MarketDataIntegrity;
 
 try
 {
+    if (args.Length > 0 && args[0] == "validate-calendar")
+    {
+        if (args.Length != 4)
+        {
+            Console.Error.WriteLine("usage: Integrity validate-calendar <calendar.json> <messages.json> <new-report.json>");
+            return 1;
+        }
+        var report = CalendarValidator.Run(args[1], args[2], args[3]);
+        Console.WriteLine($"completed expected={report.Totals.Expected} observed={report.Totals.Observed} missing={report.Totals.Missing} extra={report.Totals.Extra}; SYNTHETIC_CALENDAR_ONLY");
+        return report.Totals.Missing == 0 && report.Totals.Extra == 0 ? 0 : 2;
+    }
     if (args.Length == 2 && args[0] == "csv-demo")
     {
         CsvDemo.Run(args[1], Console.Out);

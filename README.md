@@ -2,38 +2,47 @@
 
 Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Current CLI preview: **[0.6.2-preview.1](https://github.com/pouriajamali/market-data-integrity-lab/releases/tag/cli-v0.6.2-preview.1)**, built
-with SDK **11.0.100**, **net11.0**, stable **C#15** and bundled runtime **11.0.0**.
-[Exact runtime source](https://github.com/pouriajamali/market-data-integrity-lab/tree/cli-v0.6.2-preview.1) |
-[Release verification and limitations](docs/RELEASE-v0.6.2-preview.1.md).
+Market Data Integrity Lab helps developers inspect synthetic trading-session
+coverage and validate local OHLC CSV with explicit numeric scales. The offline
+C# CLI explains each missing minute or quarantined row and includes separate
+sequence-gap and process-recovery examples.
 
-**165 tests and60 extracted-apphost invocations passed on each OS.** Linux uses
-retained verified CI; Windows used the qualified local SDK and bounded native
-Jobs. Publication is direct: **no new Actions or release-tag CI** after the owner
-quota stop. Healthy completed checks were reused. Application behavior, schemas,
-fixtures and four vendor pins remain unchanged; the independent CSV action keeps
-its immutable **0.6.0-preview.1** assets and exact pins. No new performance claim.
-New x64 bundles require **x86-64-v2** hardware.
-
-Check **local OHLC CSV without silent rounding**, inspect quarantined rows, and
-study separate synthetic validation/process-crash recovery examples. This offline
-C#/.NET lab uses an explicit CSV profile; it does not connect to a market or
-account and does not trade. User-file provenance is UNVERIFIED.
-
-[Windows/Linux workflow history](https://github.com/pouriajamali/market-data-integrity-lab/actions/workflows/verify.yml) |
-[Download 0.6.2-preview.1](https://github.com/pouriajamali/market-data-integrity-lab/releases/tag/cli-v0.6.2-preview.1) |
+**Current CLI preview [0.7.0-preview.1](https://github.com/pouriajamali/market-data-integrity-lab/releases/tag/cli-v0.7.0-preview.1)** ·
+[Release notes](docs/RELEASE-v0.7.0-preview.1.md) ·
 [Source and developer commands](docs/DEVELOPMENT.md)
 
-**One stream with a sequence gap**
+## Try the synthetic calendar
 
-```mermaid
+Download the [portable .NET 11 bundle](https://github.com/pouriajamali/market-data-integrity-lab/releases/download/cli-v0.7.0-preview.1/market-data-integrity-lab-v0.7.0-preview.1-portable.zip)
+and verify it using the [release checksums and provenance](PROVENANCE.md#synthetic-calendar-preview).
+With a compatible .NET 11 runtime installed, extract the whole ZIP and run:
+
+~~~sh
+dotnet Integrity.dll validate-calendar examples/calendar/calendar.json examples/calendar/messages.json calendar-report.json
+~~~
+
+The example reports **9 expected continuous minutes, 8 observed, 1 missing,
+and 5 extra messages** with exit 2. ALPHA is missing 09:03 UTC. Its planned
+auction and halt do not count as missing. BETA's noon close ends its half-day,
+so a message at 12:00 UTC is outside the session.
+
+**ALPHA's UTC calendar and the first slot after the halt**
+
+~~~mermaid
 flowchart LR
-    A["Sequence baseline"] --> B["Gap detected"] --> C["Block affected stream"] --> D["Quarantine later rows"]
-```
+    A["09:00–09:02 · Auction"] --> B["09:02–09:05 · Continuous · 09:03 missing"]
+    B --> C["09:05–09:07 · Halt"]
+    C --> D["09:07–09:10 · Continuous · 09:07 observed"]
+~~~
+
+[Input files, report fields, exit codes and upgrade guide](docs/CALENDAR.md)
+include a quickstart from source using SDK 11.0.100. The calendar is synthetic
+and explicitly supplied. Its result describes coverage of that schedule.
+The tool runs locally and has no market, account, or order connection.
 
 ## Try the CSV preview
 
-[Watch the original 0.6.0 60-second demo](https://github.com/pouriajamali/market-data-integrity-lab/releases/download/v0.6.0-preview.1/market-data-integrity-lab-60s.webm), or use the Windows/Linux download links below.
+[Watch the original 0.6.0 60-second demo](https://github.com/pouriajamali/market-data-integrity-lab/releases/download/v0.6.0-preview.1/market-data-integrity-lab-60s.webm), or use the current portable bundle above.
 The CSV demo generates six rows: two accepted and four quarantined. Then use
 `validate-csv` with your own local file and explicit price/volume scales.
 [CSV format and command](#check-your-own-csv) |
@@ -63,12 +72,11 @@ parser problem, provide a small invented fixture using the format in
 allocated more managed bytes than A2. The 100k operation median was 2.720s versus
 1.625s (3 samples per mode). The modes use different writer/flush/checkpoint paths;
 the study did **not** isolate their causal shares. Allocation is not peak memory.
-These measurements describe [d9ece502/v0.4](docs/CASE-STUDY.md), **not the current 0.6.2
-binaries**. [Raw samples](docs/evidence/measurements/results.json) and
+These measurements describe [d9ece502/v0.4](docs/CASE-STUDY.md), **limited to that historical revision**. [Raw samples](docs/evidence/measurements/results.json) and
 [local red/green development evidence](docs/evidence/development/index.json)
 remain inspectable. No speed or production-performance claim follows.
 
-## Download and run
+## Historical platform bundles for 0.6.2-preview.1
 
 Choose your x64 platform. Follow the [provenance guide](PROVENANCE.md) to verify
 [the checksum signature](https://github.com/pouriajamali/market-data-integrity-lab/releases/download/cli-v0.6.2-preview.1/SHA256SUMS.txt.sig) with the trusted fingerprint
@@ -79,7 +87,7 @@ then extract **the whole directory**. Keep the app beside its bundled runtime.
 - [Windows x64 ZIP](https://github.com/pouriajamali/market-data-integrity-lab/releases/download/cli-v0.6.2-preview.1/market-data-integrity-lab-v0.6.2-preview.1-win-x64.zip)
 - [Linux glibc x64 tar.gz](https://github.com/pouriajamali/market-data-integrity-lab/releases/download/cli-v0.6.2-preview.1/market-data-integrity-lab-v0.6.2-preview.1-linux-x64.tar.gz)
 
-Developers can also download the [source ZIP](https://github.com/pouriajamali/market-data-integrity-lab/releases/download/cli-v0.6.2-preview.1/market-data-integrity-lab-v0.6.2-preview.1.zip).
+The [historical source archive](https://github.com/pouriajamali/market-data-integrity-lab/releases/download/cli-v0.6.2-preview.1/market-data-integrity-lab-v0.6.2-preview.1.zip) is also available.
 
 Windows PowerShell, from the extracted directory:
 
@@ -194,9 +202,9 @@ partial decisions/checkpoints, fallback and repeated interruptions.
 
 ## Limits and deeper evidence
 
-- CSV uses the restricted [ohlc-csv-v1 profile](docs/CSV.md). The separate JSONL
-  sequence/recovery paths still require synthetic manifests. No live feed,
-  calendar inference, reordering, silent repair, broker/account or trading.
+- CSV uses the restricted [ohlc-csv-v1 profile](docs/CSV.md). Calendar coverage
+  uses a separate synthetic JSON contract and explicit UTC times. Sequence and
+  checkpoint recovery use their existing synthetic JSONL manifests.
 - Retained framing/state is bounded by R/K/W. Output/disk usage still grows.
   Unknown/partial/prefix assessments do not certify feed completeness.
 - Recovery needs enabled .NET locking, cooperating writers and supported local
@@ -215,9 +223,7 @@ partial decisions/checkpoints, fallback and repeated interruptions.
 
 See the [public key, expected fingerprint and POSIX/PowerShell verification guide](https://github.com/pouriajamali/market-data-integrity-lab/blob/main/PROVENANCE.md)
 before trusting release downloads. SSH checksum provenance is separate from OS
-binary signing and does not change the MIT license or prevent copying. This
-documentation follow-up does not rebuild or replace existing release archives,
-tags or signatures.
+binary signing and does not change the MIT license or prevent copying. Historical release archives, tags and signatures remain available on their own release pages.
 
 ## Attribution
 

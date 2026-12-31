@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "synthetic": true,
+  "messages": [
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "timestampUtc": "2026-01-05T08:59:00Z"
+    },
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "timestampUtc": "2026-01-05T09:00:00Z"
+    },
+    {
+      "symbol": "BETA",
+      "session": "half-01",
+      "timestampUtc": "2026-01-05T11:57:00Z"
+    },
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "timestampUtc": "2026-01-05T09:02:00Z"
+    },
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "timestampUtc": "2026-01-05T09:04:00Z"
+    },
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "timestampUtc": "2026-01-05T09:05:00Z"
+    },
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "timestampUtc": "2026-01-05T09:07:00Z"
+    },
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "timestampUtc": "2026-01-05T09:08:00Z"
+    },
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "timestampUtc": "2026-01-05T09:08:00Z"
+    },
+    {
+      "symbol": "BETA",
+      "session": "half-01",
+      "timestampUtc": "2026-01-05T11:58:00Z"
+    },
+    {
+      "symbol": "BETA",
+      "session": "half-01",
+      "timestampUtc": "2026-01-05T11:59:00Z"
+    },
+    {
+      "symbol": "BETA",
+      "session": "half-01",
+      "timestampUtc": "2026-01-05T12:00:00Z"
+    },
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "timestampUtc": "2026-01-05T09:09:00Z"
+    }
+  ]
+}

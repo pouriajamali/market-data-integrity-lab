@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "synthetic": true,
+  "sessions": [
+    {
+      "symbol": "ALPHA",
+      "session": "regular-01",
+      "kind": "regular",
+      "openUtc": "2026-01-05T09:00:00Z",
+      "closeUtc": "2026-01-05T09:10:00Z",
+      "phases": [
+        {
+          "kind": "auction",
+          "startUtc": "2026-01-05T09:00:00Z",
+          "endUtc": "2026-01-05T09:02:00Z"
+        },
+        {
+          "kind": "continuous",
+          "startUtc": "2026-01-05T09:02:00Z",
+          "endUtc": "2026-01-05T09:05:00Z"
+        },
+        {
+          "kind": "halt",
+          "startUtc": "2026-01-05T09:05:00Z",
+          "endUtc": "2026-01-05T09:07:00Z"
+        },
+        {
+          "kind": "continuous",
+          "startUtc": "2026-01-05T09:07:00Z",
+          "endUtc": "2026-01-05T09:10:00Z"
+        }
+      ]
+    },
+    {
+      "symbol": "BETA",
+      "session": "half-01",
+      "kind": "half_day",
+      "openUtc": "2026-01-05T11:57:00Z",
+      "closeUtc": "2026-01-05T12:00:00Z",
+      "phases": [
+        {
+          "kind": "continuous",
+          "startUtc": "2026-01-05T11:57:00Z",
+          "endUtc": "2026-01-05T12:00:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,7 @@ identity proof. The key is public; never share or request the private signing ke
 
 ## What is signed
 
-The commands below verify [**0.6.2-preview.1**](https://github.com/pouriajamali/market-data-integrity-lab/releases/tag/cli-v0.6.2-preview.1). Its
+The older platform-bundle commands below verify [**0.6.2-preview.1**](https://github.com/pouriajamali/market-data-integrity-lab/releases/tag/cli-v0.6.2-preview.1). Its
 `SHA256SUMS.txt.sig` is an SSH signature over the exact `SHA256SUMS.txt` bytes in
 the `file` namespace. Verify that signature first, then the chosen archive's hash.
 A matching unsigned hash alone is not authenticated provenance.
@@ -167,3 +167,15 @@ runtime archives, the exact-source ZIP and the evidence ZIP. Verify the signatur
 first, then the chosen archive. The separately published public key must match
 the independently trusted fingerprint above. Historical releases/signatures and
 the independent CSV action pins remain unchanged.
+
+## Synthetic calendar preview
+
+[0.7.0-preview.1](https://github.com/pouriajamali/market-data-integrity-lab/releases/tag/cli-v0.7.0-preview.1) publishes a source ZIP and a
+framework-dependent portable ZIP. Download `SHA256SUMS.txt` and
+`SHA256SUMS.txt.sig` from that release. Before checking a ZIP against the
+signed checksum, use the maintainer's independently trusted release key with
+fingerprint `SHA256:bfGqkoLmdzHUZUsipITz8XS/0jb7dx0Yn8NgVAQk8SI`, the
+`pouriajamali` principal and the `file` signature namespace. The POSIX and
+PowerShell examples above show the verification steps with the legacy key and
+filenames. Use the current fingerprint and filenames for this preview.
+The annotated tag and release commit are signed under the current key.
